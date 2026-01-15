@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiCVPro - Generador de CV Profesional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="language-selector">
+                <button type="button" class="lang-btn active" data-lang="es">🇪🇸 ES</button>
+                <button type="button" class="lang-btn" data-lang="en">🇬🇧 EN</button>
+                <button type="button" class="lang-btn" data-lang="fr">🇫🇷 FR</button>
+            </div>
+            <h1 data-i18n="title">MiCVPro</h1>
+            <p class="subtitle" data-i18n="subtitle">Crea tu CV profesional optimizado para LinkedIn y portales de empleo</p>
+        </header>
+
+        <!-- Barra de importación -->
+        <div class="import-section">
+            <button type="button" class="btn-import" id="importarBtn">📥 <span data-i18n="import">Importar desde JSON/CSV/LinkedIn</span></button>
+            <input type="file" id="fileInput" accept=".json,.csv,.zip" style="display: none;">
+            <button type="button" class="btn-import" id="importarLinkedInBtn">🔗 <span data-i18n="importLinkedIn">Importar desde URL de LinkedIn</span></button>
+            <button type="button" class="btn-export" id="exportarBtn">💾 <span data-i18n="export">Exportar datos</span></button>
+            <button type="button" class="btn-export" id="guardarJsonBtn">📄 <span data-i18n="saveJson">Guardar JSON</span></button>
+        </div>
+
+        <!-- Formulario Principal -->
+        <form id="cvForm">
+            <!-- Información Personal -->
+            <section class="form-section">
+                <h2 data-i18n="personalInfo">Información Personal</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nombre" data-i18n="fullName">Nombre Completo</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono" data-i18n="phone">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono">
+                    </div>
+                    <div class="form-group">
+                        <label for="ubicacion" data-i18n="location">Ubicación</label>
+                        <input type="text" id="ubicacion" name="ubicacion" placeholder="Ciudad, País" data-i18n-placeholder="locationPlaceholder">
+                    </div>
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn</label>
+                        <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/tu-perfil" data-i18n-placeholder="linkedinPlaceholder">
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolio" data-i18n="portfolio">Portfolio/GitHub</label>
+                        <input type="url" id="portfolio" name="portfolio" placeholder="https://github.com/tu-usuario" data-i18n-placeholder="portfolioPlaceholder">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Titular Profesional -->
+            <section class="form-section">
+                <h2 data-i18n="professionalTitle">Titular Profesional</h2>
+                <div class="form-group">
+                    <label for="titular" data-i18n="titleLabel">Titular</label>
+                    <input type="text" id="titular" name="titular" placeholder="Ej: Desarrollador Full Stack | Especialista en Marketing Digital" data-i18n-placeholder="titlePlaceholder">
+                </div>
+            </section>
+
+            <!-- Resumen Profesional -->
+            <section class="form-section">
+                <h2 data-i18n="professionalSummary">Resumen Profesional</h2>
+                <div class="form-group">
+                    <label for="resumen" data-i18n="summary">Resumen</label>
+                    <textarea id="resumen" name="resumen" rows="4" placeholder="Describe tu experiencia, logros y objetivos profesionales..." data-i18n-placeholder="summaryPlaceholder"></textarea>
+                </div>
+            </section>
+
+            <!-- Experiencia Profesional -->
+            <section class="form-section">
+                <h2 data-i18n="experience">Experiencia Profesional</h2>
+                <div id="experienciaContainer"></div>
+                <button type="button" class="btn-secondary" id="addExperiencia">+ <span data-i18n="addExperience">Agregar Experiencia</span></button>
+            </section>
+
+            <!-- Educación -->
+            <section class="form-section">
+                <h2 data-i18n="education">Educación</h2>
+                <div id="educacionContainer"></div>
+                <button type="button" class="btn-secondary" id="addEducacion">+ <span data-i18n="addEducation">Agregar Educación</span></button>
+            </section>
+
+            <!-- Habilidades -->
+            <section class="form-section">
+                <h2 data-i18n="skills">Habilidades</h2>
+                <div class="form-group">
+                    <label for="habilidadesTecnicas" data-i18n="technicalSkills">Habilidades Técnicas</label>
+                    <textarea id="habilidadesTecnicas" name="habilidadesTecnicas" rows="3" placeholder="Ej: JavaScript, React, Node.js, Python, AWS, Docker" data-i18n-placeholder="technicalSkillsPlaceholder"></textarea>
+                    <small data-i18n="skillsHelp">Separa las habilidades con comas</small>
+                </div>
+                <div class="form-group">
+                    <label for="habilidadesBlandas" data-i18n="softSkills">Habilidades Blandas</label>
+                    <textarea id="habilidadesBlandas" name="habilidadesBlandas" rows="3" placeholder="Ej: Liderazgo, Comunicación, Trabajo en equipo" data-i18n-placeholder="softSkillsPlaceholder"></textarea>
+                    <small data-i18n="skillsHelp">Separa las habilidades con comas</small>
+                </div>
+            </section>
+
+            <!-- Idiomas -->
+            <section class="form-section">
+                <h2 data-i18n="languages">Idiomas</h2>
+                <div id="idiomasContainer"></div>
+                <button type="button" class="btn-secondary" id="addIdioma">+ <span data-i18n="addLanguage">Agregar Idioma</span></button>
+            </section>
+
+            <!-- Proyectos -->
+            <section class="form-section">
+                <h2 data-i18n="projects">Proyectos</h2>
+                <div id="proyectosContainer"></div>
+                <button type="button" class="btn-secondary" id="addProyecto">+ <span data-i18n="addProject">Agregar Proyecto</span></button>
+            </section>
+
+            <!-- Certificaciones -->
+            <section class="form-section">
+                <h2 data-i18n="certifications">Certificaciones <span class="optional" data-i18n="optional">(Opcional)</span></h2>
+                <div class="form-group">
+                    <label for="certificaciones" data-i18n="certifications">Certificaciones</label>
+                    <textarea id="certificaciones" name="certificaciones" rows="3" placeholder="Lista tus certificaciones relevantes..." data-i18n-placeholder="certificationsPlaceholder"></textarea>
+                    <small data-i18n="certificationsHelp">Una por línea o separadas por comas</small>
+                </div>
+            </section>
+
+            <!-- Personalización del PDF -->
+            <section class="form-section pdf-customization">
+                <h2>🎨 Personalización del PDF</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pdfStyle" data-i18n="pdfStyle">Estilo del PDF:</label>
+                        <select id="pdfStyle" class="form-select">
+                            <option value="turquoise" data-i18n="styleTurquoise">Turquesa Moderno</option>
+                            <option value="dark-blue" data-i18n="styleDarkBlue">Azul Oscuro</option>
+                            <option value="black" data-i18n="styleBlack">Negro Profesional</option>
+                            <option value="minimal" data-i18n="styleMinimal">Minimalista Blanco</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="headerIcon" data-i18n="headerIcon">Icono del Header:</label>
+                        <select id="headerIcon" class="form-select">
+                            <option value="gear">⚙️ <span data-i18n="iconGear">Engranaje</span> - <span data-i18n="iconGearDesc">Tecnología</span></option>
+                            <option value="code">💻 <span data-i18n="iconCode">Código</span> - <span data-i18n="iconCodeDesc">Desarrollador</span></option>
+                            <option value="briefcase">💼 <span data-i18n="iconBriefcase">Maletín</span> - <span data-i18n="iconBriefcaseDesc">Negocios</span></option>
+                            <option value="chart">📊 <span data-i18n="iconChart">Gráfico</span> - <span data-i18n="iconChartDesc">Análisis</span></option>
+                            <option value="pen">✏️ <span data-i18n="iconPen">Pluma</span> - <span data-i18n="iconPenDesc">Diseño</span></option>
+                            <option value="none" data-i18n="iconNone">Sin icono - <span data-i18n="iconNoneDesc">Minimalista</span></option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Botones de Acción -->
+            <div class="action-buttons">
+                <button type="button" class="btn-secondary" id="guardarBtn">💾 <span data-i18n="saveData">Guardar Datos</span></button>
+                <div class="pdf-language-selector">
+                    <label data-i18n="pdfLanguage">Idioma del PDF:</label>
+                    <select id="pdfLanguage" class="pdf-lang-select">
+                        <option value="es">🇪🇸 Español</option>
+                        <option value="en">🇬🇧 English</option>
+                        <option value="fr">🇫🇷 Français</option>
+                    </select>
+                    <button type="button" class="btn-primary" id="generarPdfBtn">📄 <span data-i18n="generatePDF">Generar PDF</span></button>
+                </div>
+            </div>
+        </form>
+
+        <footer>
+            <p>💾 <span>Guardado en tu navegador (localStorage)</span></p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="linkedin-scraper.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
